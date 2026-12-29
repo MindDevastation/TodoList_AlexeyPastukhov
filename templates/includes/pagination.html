@@ -1,0 +1,7 @@
+{% if is_paginated %}
+<nav aria-label="Task pages" class="pagination">
+  {% if page_obj.has_previous %}<a class="btn" href="?page={{ page_obj.previous_page_number }}&amp;tag={{ request.GET.tag|default:''|urlencode }}&amp;search={{ search_query|urlencode }}">Previous</a>{% endif %}
+  <span>Page {{ page_obj.number }} of {{ paginator.num_pages }}</span>
+  {% if page_obj.has_next %}<a class="btn" href="?page={{ page_obj.next_page_number }}&amp;tag={{ request.GET.tag|default:''|urlencode }}&amp;search={{ search_query|urlencode }}">Next</a>{% endif %}
+</nav>
+{% endif %}
