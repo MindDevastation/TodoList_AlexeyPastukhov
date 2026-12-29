@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Todo List{% endblock %}
+
+
+{% block content %}
+  <h1>Register</h1>
+  <form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-dark">Register</button>
+
+  </form>
+  <br>
+  <p>Already have an account? <a href="{% url 'login' %}" class="btn btn-primary">Log in</a></p>
+
+{% endblock %}
